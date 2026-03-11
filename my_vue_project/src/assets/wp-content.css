@@ -1,0 +1,73 @@
+.content {
+  /* Clear floats inside content */
+  position: relative;
+}
+.content::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* Base */
+.content img,
+.content video,
+.content iframe {
+  max-width: 100%;
+  height: auto;
+}
+.content p { margin: 1rem 0; }
+.content a { color: #007bff; text-decoration: underline; }
+.content a:hover { text-decoration: none; }
+
+/* Classic WP alignment classes */
+.content .alignleft { float: left; margin: 0 1rem 1rem 0; }
+.content .alignright { float: right; margin: 0 0 1rem 1rem; }
+.content .aligncenter { display: block; margin: 1rem auto; text-align: center; }
+.content .wp-caption { max-width: 100%; }
+.content .wp-caption img { display: block; margin: 0; }
+.content .wp-caption .wp-caption-text,
+.content figcaption { font-size: 0.875rem; color: #6c757d; text-align: center; margin-top: 0.5rem; }
+
+/* Gutenberg blocks */
+.content .wp-block-image { margin: 1rem 0; }
+.content .wp-block-gallery { margin: 1rem 0; gap: 12px; }
+.content .wp-block-quote { border-left: 4px solid #e9ecef; padding-left: 1rem; color: #495057; margin: 1rem 0; }
+.content .wp-block-code { background: #f8f9fa; border: 1px solid #e9ecef; padding: 12px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+.content .wp-block-table { width: 100%; overflow-x: auto; }
+.content .wp-block-table table { width: 100%; border-collapse: collapse; }
+.content .wp-block-table th,
+.content .wp-block-table td { border: 1px solid #dee2e6; padding: 8px; }
+.content .wp-block-embed { margin: 1rem 0; }
+
+/* Lists */
+.content ul,
+.content ol { margin: 1rem 0 1rem 1.25rem; }
+.content li { margin: 0.25rem 0; }
+
+/* Headings inside content */
+.content h1, .content h2, .content h3, .content h4, .content h5, .content h6 {
+  margin: 1.25rem 0 0.75rem;
+  line-height: 1.3;
+}
+
+/* Text align utility classes from Gutenberg */
+.content .has-text-align-center { text-align: center; }
+.content .has-text-align-left { text-align: left; }
+.content .has-text-align-right { text-align: right; }
+
+/* Buttons */
+.content .wp-block-button .wp-block-button__link {
+  background: #007bff;
+  color: #fff;
+  border-radius: 6px;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: inline-block;
+}
+.content .wp-block-button .wp-block-button__link:hover { background: #0069d9; }
+
+/* Responsive: stack floated images on small screens */
+@media (max-width: 600px) {
+  .content .alignleft,
+  .content .alignright { float: none; display: block; margin: 0 auto 1rem; }
+}
